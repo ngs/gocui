@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/awesome-gocui/gocui"
+	"github.com/ngs/gocui"
 )
 
 var vbuf, buf string

@@ -10,7 +10,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/awesome-gocui/gocui"
+	"github.com/ngs/gocui"
 	colorful "github.com/lucasb-eyer/go-colorful"
 )
 

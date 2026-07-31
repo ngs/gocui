@@ -4,7 +4,7 @@ import (
 	"errors"
 	"log"
 
-	"github.com/awesome-gocui/gocui"
+	"github.com/ngs/gocui"
 )
 
 // layout generates the view
