@@ -1,5 +1,7 @@
 # GOCUI - Go Console User Interface
 
+> **Note**: This is a fork of [awesome-gocui/gocui](https://github.com/awesome-gocui/gocui) adding js/wasm support so gocui applications can run in a browser via tcell's WebAssembly backend. It exists to back [ngs/go-koikoi](https://github.com/ngs/go-koikoi) and will be retired once the upstream PR ([awesome-gocui/gocui#138](https://github.com/awesome-gocui/gocui/pull/138)) is merged.
+
 [![github actions](https://github.com/awesome-gocui/gocui/actions/workflows/go.yml/badge.svg)](https://github.com/awesome-gocui/gocui/actions)
 [![Go Report Card](https://goreportcard.com/badge/github.com/awesome-gocui/gocui)](https://goreportcard.com/report/github.com/awesome-gocui/gocui)
 [![GoDoc](https://godoc.org/github.com/awesome-gocui/gocui?status.svg)](https://godoc.org/github.com/awesome-gocui/gocui)
