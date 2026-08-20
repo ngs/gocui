@@ -7,7 +7,6 @@ package gocui
 import (
 	"errors"
 	"fmt"
-	"runtime"
 )
 
 // OutputMode represents an output mode, which determines how colors
@@ -134,15 +133,7 @@ func NewGui(mode OutputMode, supportOverlaps bool) (*Gui, error) {
 	g.gEvents = make(chan gocuiEvent, 20)
 	g.userEvents = make(chan userEvent, 20)
 
-	var err error
-	if runtime.GOOS != "windows" && mode != OutputSimulator {
-		g.maxX, g.maxY, err = g.getTermWindowSize()
-		if err != nil {
-			return nil, err
-		}
-	} else {
-		g.maxX, g.maxY = screen.Size()
-	}
+	g.maxX, g.maxY = screen.Size()
 
 	g.mouseX, g.mouseY = -1, -1
 	g.BgColor, g.FgColor, g.FrameColor = ColorDefault, ColorDefault, ColorDefault
@@ -167,6 +158,15 @@ func (g *Gui) Close() {
 // Size returns the terminal's size.
 func (g *Gui) Size() (x, y int) {
 	return g.maxX, g.maxY
+}
+
+// SetSize attempts to resize the underlying screen to the given number of
+// columns and rows. If the backend cannot be resized (most regular
+// terminals), this is a no-op. It is mainly useful with backends whose size
+// is controlled by the application, such as tcell's WebAssembly backend,
+// where the hosting page decides how many cells fit in the browser window.
+func (g *Gui) SetSize(x, y int) {
+	screen.SetSize(x, y)
 }
 
 // MousePosition returns the last position of the mouse.
